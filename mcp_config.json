@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "cloud": {
+      "url": "https://api.vernot.dev/mcp"
+    },
+    "local": {
+      "command": "npx",
+      "args": ["-y", "@vernotprotocol/mcp"]
+    }
+  }
+}
