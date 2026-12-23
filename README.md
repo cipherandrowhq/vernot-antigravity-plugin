@@ -1,12 +1,14 @@
 # VERNOT Cloud for Antigravity CLI
 
-VERNOT Cloud signs and records messages between AI agents with quantum safe keys (ML-DSA-44, NIST FIPS 204), so the receiver can check which agent sent a message and that nothing in it changed. This plugin connects Antigravity CLI (`agy`) to VERNOT Cloud, read only, and adds the open VERNOT tools that run on your own machine.
+VERNOT Cloud is how companies trust each other's AI agents. You delegate to an agent and sign its limits, a gateway you run enforces your rules, holds what needs a person's approval and has a kill switch, and both sides get a signed receipt. Messages are signed with quantum safe keys (ML-DSA-44, NIST FIPS 204), so the receiver can check which agent sent a message and that nothing in it changed.
+
+This plugin connects Antigravity CLI (`agy`) to VERNOT Cloud, read only, and adds the open VERNOT tools that run on your own machine.
 
 ## What you get
 
 `mcp_config.json` adds two MCP servers. Antigravity names them `<plugin>_<server>`: `vernot_cloud` and `vernot_local`.
 
-1. `cloud`: VERNOT Cloud at `https://api.vernot.dev/mcp`. Seven tools, every one read only. It asks you to sign in to VERNOT Cloud.
+1. `cloud`: VERNOT Cloud at `https://api.vernot.dev/mcp`. Ten tools, every one read only. It asks you to sign in to VERNOT Cloud.
 
 | Tool | Reads |
 | --- | --- |
@@ -16,6 +18,9 @@ VERNOT Cloud signs and records messages between AI agents with quantum safe keys
 | `vernot_registry_entry` | One organization's public registry entry |
 | `vernot_account_usage` | Your account's receipts, plan, cap and charge so far |
 | `vernot_list_receipt_links` | Receipt links you shared, without their keys |
+| `vernot_get_receipt` | One receipt, with the proof that it is in the log |
+| `vernot_receipt_shards` | Which receipt logs hold your receipts |
+| `vernot_list_fleets` | Your fleets: groups of API keys, their limits and waiting requests |
 | `vernot_recent_activity` | Your account's audit log |
 
 2. `local`: the open tools. The second server needs no account. It runs `@vernotprotocol/mcp` on your machine (Node.js 20.19 or newer) with four tools, `vernot_check`, `vernot_sign`, `vernot_encrypt` and `vernot_verify`. Keys stay local and no tool makes a network call.
@@ -23,15 +28,16 @@ VERNOT Cloud signs and records messages between AI agents with quantum safe keys
 | Skill | Use it to |
 | --- | --- |
 | `verify-message` | Check a signed agent message or an agent key id: valid or not, who signed it, whether the key is still active. |
-| `account-check` | Read your VERNOT Cloud usage, plan and charges, the receipt links you shared, and recent account activity. |
+| `account-check` | Read your VERNOT Cloud usage, plan and charges, your receipts and fleets, the receipt links you shared, and recent account activity. |
 | `registry-lookup` | Find organizations and agents in the public VERNOT registry and their badge state. |
 | `add-signing` | Add VERNOT signing and verifying to your own TypeScript or Python agent code. |
 
 ## Install
 
 ```sh
-agy plugin validate --strict ./kit/vernot-antigravity-plugin
-agy plugin install ./kit/vernot-antigravity-plugin
+git clone https://github.com/cipherandrowhq/vernot-antigravity-plugin
+agy plugin validate --strict ./vernot-antigravity-plugin
+agy plugin install ./vernot-antigravity-plugin
 agy plugin list
 ```
 
@@ -41,7 +47,7 @@ Guide: https://vernot.dev/cursor-and-gemini.html
 
 ## What it cannot do
 
-The Cloud connector cannot stamp messages, make or revoke API keys, invite people, or change limits, settings or billing. It never sees your API keys or secret signing keys. Do those in your dashboard at https://dash.vernot.dev/account/.
+The Cloud connector cannot stamp messages, sign or revoke grants, approve held actions, make or revoke API keys, invite people, or change limits, settings or billing. It never sees your API keys or secret signing keys. Do those in your dashboard at https://dash.vernot.dev/account/.
 
 ## Data
 
